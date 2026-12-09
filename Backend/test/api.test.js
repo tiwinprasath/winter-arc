@@ -66,6 +66,17 @@ describe('task input', () => {
 })
 
 describe('HTTP API', () => {
+  it('allows the local frontend origin to make preflight requests', async () => {
+    const response = await fetch(`${baseUrl}/api/tasks`, {
+      method: 'OPTIONS',
+      headers: { Origin: 'http://localhost:5173' },
+    })
+
+    assert.equal(response.status, 204)
+    assert.equal(response.headers.get('access-control-allow-origin'), 'http://localhost:5173')
+    assert.equal(response.headers.get('access-control-allow-methods'), 'GET,POST,PATCH,DELETE,OPTIONS')
+  })
+
   it('validates registration requests before attempting persistence', async () => {
     const response = await fetch(`${baseUrl}/api/auth/register`, {
       method: 'POST',
