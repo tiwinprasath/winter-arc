@@ -49,8 +49,11 @@ function parseTaskData(body, partial = false) {
     if (body.dueDate === null) {
       taskData.dueDate = null
     } else {
+      if (typeof body.dueDate !== 'string' || !body.dueDate.trim()) {
+        throw createHttpError(400, 'Due date must be a valid date string or null.')
+      }
       const dueDate = new Date(body.dueDate)
-      if (typeof body.dueDate !== 'string' || Number.isNaN(dueDate.getTime())) {
+      if (Number.isNaN(dueDate.getTime())) {
         throw createHttpError(400, 'Due date must be a valid date string or null.')
       }
       taskData.dueDate = dueDate
@@ -124,4 +127,12 @@ async function deleteTask(request, response) {
   return response.status(204).end()
 }
 
-module.exports = { listTasks, getTask, createTask, updateTask, deleteTask }
+module.exports = {
+  listTasks,
+  getTask,
+  createTask,
+  updateTask,
+  deleteTask,
+  parseTaskData,
+  validateTaskId,
+}

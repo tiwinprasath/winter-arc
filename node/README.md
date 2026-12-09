@@ -38,11 +38,13 @@ npm run dev
 ```
 
 Open the local URL printed by Vite. Its `/api` proxy forwards registration requests to
-the API on port 5000.
+the API on port 5000. The frontend also includes a task list at `/tasks`.
 
 ## Task API
 
-Task endpoints are public and operate on the shared task collection:
+Task endpoints are unauthenticated and operate on a shared collection. They are
+intended for local development only; do not expose the API publicly without adding
+authentication and authorization:
 
 - `GET /api/tasks` lists tasks.
 - `POST /api/tasks` creates a task. Provide a `title`; `description`, `completed`,

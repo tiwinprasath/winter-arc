@@ -4,11 +4,11 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "tiwin": "vite",
-    "build": "vite build",
-    "lint": "eslint .",
-    "preview": "vite preview"
+    "dev": "npm --prefix node run dev",
+    "tiwin": "npm --prefix node run dev",
+    "build": "npm --prefix node run build",
+    "lint": "npm --prefix node run lint",
+    "preview": "npm --prefix node run preview"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",

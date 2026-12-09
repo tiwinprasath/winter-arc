@@ -1,3 +1,26 @@
+# Winter Arc Store
+
+The React app lives in `node/`, and its MongoDB API lives in `Backend/`.
+
+Install dependencies and run locally:
+
+```powershell
+npm --prefix node install
+npm --prefix Backend install
+Copy-Item Backend\.env.example Backend\.env
+npm run dev
+```
+
+In another terminal, start the API with `npm --prefix Backend run dev`. The root
+commands `npm run dev`, `npm run build`, `npm run preview`, and `npm run lint`
+delegate to the React app. Run backend tests with `npm --prefix Backend test`.
+
+To run the full stack locally with Docker, use `docker compose up --build` and
+open `http://localhost:8080`. The containers' host ports are bound to loopback.
+See [node/README.md](./node/README.md) for API details.
+
+## React notes
+
 SPA-single page application,
     only one html page sent as a response from server
 MPA-will reload everytime

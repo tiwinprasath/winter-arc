@@ -1,10 +1,6 @@
-import React from 'react'
-
-const Greeting = () => {
+const Greeting = ({ name = 'there' }) => {
   return (
-    <div>
-      
-    </div>
+    <p role="status">Hello, {name}!</p>
   )
 }
 

@@ -1,10 +1,11 @@
-import React from 'react'
+import Child from './Child'
 
-const Parent = () => {
+const Parent = ({ name }) => {
   return (
-    <div>
-      
-    </div>
+    <section aria-label="Parent component">
+      <h2>Parent component</h2>
+      <Child name={name} />
+    </section>
   )
 }
 

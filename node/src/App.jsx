@@ -7,6 +7,8 @@ import Products from './pages/Products'
 import Service from './pages/Service'
 import Register from './hooks/Register'
 import Navbar from './components/Navbar'
+import Tasks from './pages/Tasks'
+import StudentContextPage from './pages/StudentContext'
 
 const App = () => {
   return (
@@ -16,8 +18,10 @@ const App = () => {
         <Route path="/" element={<Home />} />
         <Route path="/products" element={<Products />} />
         <Route path="/products/:id" element={<ProductDetails />} />
+        <Route path="/tasks" element={<Tasks />} />
         <Route path="/about" element={<About />} />
         <Route path="/service" element={<Service />} />
+        <Route path="/students" element={<StudentContextPage />} />
         <Route path="/register" element={<main className="simple-page"><Register /></main>} />
         <Route path="*" element={<main><h1>Page not found</h1><Link to="/">Back to home</Link></main>} />
       </Routes>

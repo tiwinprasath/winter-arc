@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import Count from './count'
-import { z } from "zod"
+import Users from './Users'
+import { z } from 'zod'
 
-const registerSchema=z.object({
-  name:z.string().min(3,"Name must have minimum of 3 letters"),
-  email:z.string().email("Enter valid email"),
-  password:z.string().min(8,"Password must contain at least 8 characters")
+const registerSchema = z.object({
+  name: z.string().trim().min(3, 'Name must have at least 3 characters').max(100),
+  email: z.string().trim().email('Enter a valid email'),
+  password: z.string().min(8, 'Password must contain at least 8 characters'),
 })
 
 const Register = () => {
@@ -14,7 +14,6 @@ const Register = () => {
     email: '',
     password: '',
   })
-  const [count, setCount] = useState(0)
   const [submittedData, setSubmittedData] = useState(null)
   const [formError, setFormError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -49,7 +48,6 @@ const Register = () => {
         throw new Error(responseData.message || 'Registration failed. Please try again.')
       }
 
-      setCount((currentCount) => currentCount + 1)
       setSubmittedData(responseData.user)
     } catch (error) {
       setSubmittedData(null)
@@ -61,16 +59,16 @@ const Register = () => {
 
   return (
     <div>
-      <h1>Register form</h1>
+      <h1>Create an account</h1>
       <form onSubmit={handleSubmit}>
         <label htmlFor="name">Name</label>
-        <input id="name" type="text" name="name" onChange={handleChange} value={formData.name} minLength={3} required />
+        <input id="name" type="text" name="name" autoComplete="name" onChange={handleChange} value={formData.name} minLength={3} maxLength={100} required />
         <br />
         <label htmlFor="email">Email</label>
-        <input id="email" type="email" name="email" onChange={handleChange} value={formData.email} required />
+        <input id="email" type="email" name="email" autoComplete="email" onChange={handleChange} value={formData.email} required />
         <br />
         <label htmlFor="password">Password</label>
-        <input id="password" type="password" name="password" onChange={handleChange} value={formData.password} minLength={8} required />
+        <input id="password" type="password" name="password" autoComplete="new-password" onChange={handleChange} value={formData.password} minLength={8} required />
         <br />
         <button type="submit" disabled={isSubmitting}>
           {isSubmitting ? 'Registering…' : 'Register'}
@@ -78,17 +76,7 @@ const Register = () => {
       </form>
       {formError && <p role="alert">{formError}</p>}
 
-      <Count
-        value={count}
-        onIncrement={() => setCount((currentCount) => currentCount + 1)}
-      />
-
-      {submittedData && (
-        <section aria-live="polite" role="status">
-          <h2>Registration successful</h2>
-          <p>Welcome, {submittedData.name}. Your account was created for {submittedData.email}.</p>
-        </section>
-      )}
+      <Users user={submittedData} />
     </div>
   )
 }

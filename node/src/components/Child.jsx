@@ -1,10 +1,10 @@
-import React from 'react'
+import Greeting from './Greeting'
 
-const Child = () => {
+const Child = ({ name }) => {
   return (
-    <div>
-      
-    </div>
+    <section aria-label="Child component">
+      <Greeting name={name} />
+    </section>
   )
 }
 

@@ -1,21 +1,29 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Safe text rendering demo</title>
 </head>
 <body>
-    <h1>Form</h1>
-    <input type="text" id="username" placeholder="Enter your name">
-    <button onclick="display()">Submit</button>
-    <div id="output"></div>
+    <main>
+        <h1>Safe text rendering</h1>
+        <p>Text entered here is displayed as text, not interpreted as HTML.</p>
+        <form id="greeting-form">
+            <label for="username">Your name</label>
+            <input type="text" id="username" name="username" maxlength="100" required>
+            <button type="submit">Show greeting</button>
+        </form>
+        <p id="output" role="status" aria-live="polite"></p>
+    </main>
     <script>
-        function display() {
-            const username = document.getElementById('username').value;
-            document.getElementById('output').innerHTML = "Hello, " + username;
-        }
-    </script>
+        const form = document.getElementById('greeting-form');
+        const output = document.getElementById('output');
 
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            output.textContent = `Hello, ${form.elements.username.value.trim()}!`;
+        });
+    </script>
 </body>
 </html>

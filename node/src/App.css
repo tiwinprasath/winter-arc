@@ -97,6 +97,14 @@
   border-radius: 3px;
 }
 
+.simple-page form textarea,
+.simple-page form select {
+  max-width: 100%;
+  padding: 8px;
+  border: 1px solid #999;
+  border-radius: 3px;
+}
+
 .simple-page button {
   margin: 12px 0;
   padding: 8px 14px;
@@ -238,6 +246,132 @@
   gap: 24px;
 }
 
+.tasks-page {
+  max-width: 800px;
+}
+
+.task-form {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid #d5dce3;
+  border-radius: 8px;
+  background: white;
+}
+
+.tasks-page .task-form label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.task-form input,
+.task-form textarea,
+.task-form select {
+  width: 100%;
+  font-weight: 400;
+}
+
+.task-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.task-form button,
+.task-actions button {
+  width: fit-content;
+  margin: 0;
+  padding: 9px 14px;
+}
+
+.task-form button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.task-list {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px;
+  border: 1px solid #d5dce3;
+  border-radius: 8px;
+  background: white;
+}
+
+.task-card-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.task-card-heading h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.task-card-content p {
+  margin: 8px 0 0;
+}
+
+.task-priority {
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: #e7edf3;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+.priority-high {
+  background: #fce4e4;
+  color: #8d1717;
+}
+
+.priority-low {
+  background: #e2f3e8;
+  color: #205b35;
+}
+
+.task-completed .task-card-heading h2 {
+  color: #666;
+  text-decoration: line-through;
+}
+
+.task-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.task-actions .task-delete {
+  background: #8d2525;
+}
+
+.students-list {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.students-list li {
+  padding: 14px;
+  border: 1px solid #d5dce3;
+  border-radius: 6px;
+  background: white;
+}
+
 @media (max-width: 800px) {
   .products-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -256,6 +390,14 @@
 
   .products-grid,
   .product-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .task-card {
+    flex-direction: column;
+  }
+
+  .task-form-row {
     grid-template-columns: 1fr;
   }
 
