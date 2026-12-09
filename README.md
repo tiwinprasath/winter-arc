@@ -57,5 +57,6 @@ react-router DOM:
 props drilling:
 (home->parent->child->greeting)
 for overcoming this using use context
-use context:
+use context
+schema->structure 
     
