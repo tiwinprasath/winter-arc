@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Users from './Users'
 import { z } from 'zod'
+import { registerUser } from '../services/api'
 
 const registerSchema = z.object({
   name: z.string().trim().min(3, 'Name must have at least 3 characters').max(100),
@@ -37,17 +38,7 @@ const Register = () => {
     setIsSubmitting(true)
 
     try {
-      const response = await fetch('/api/auth/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(result.data),
-      })
-      const responseData = await response.json()
-
-      if (!response.ok) {
-        throw new Error(responseData.message || 'Registration failed. Please try again.')
-      }
-
+      const responseData = await registerUser(result.data)
       setSubmittedData(responseData.user)
     } catch (error) {
       setSubmittedData(null)

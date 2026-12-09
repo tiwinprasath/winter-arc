@@ -1,34 +1,16 @@
 import { useEffect, useState } from 'react'
+import {
+  createTask,
+  deleteTask as removeTask,
+  listTasks,
+  updateTask as saveTask,
+} from '../services/api'
 
 const emptyTask = {
   title: '',
   description: '',
   dueDate: '',
   priority: 'medium',
-}
-
-async function readResponse(response) {
-  const responseText = await response.text()
-  let data = null
-
-  if (responseText) {
-    try {
-      data = JSON.parse(responseText)
-    } catch {
-      if (!response.ok && response.status >= 500) {
-        throw new Error(`Task service is unavailable (${response.status}). Start the API and database, then retry.`)
-      }
-      throw new Error(`Task service returned an invalid response (${response.status}).`)
-    }
-  }
-
-  if (!response.ok) {
-    if (response.status >= 500) {
-      throw new Error(data?.message || `Task service is unavailable (${response.status}). Start the API and database, then retry.`)
-    }
-    throw new Error(data?.message || `The task request failed (${response.status}).`)
-  }
-  return data
 }
 
 const Tasks = () => {
@@ -41,9 +23,8 @@ const Tasks = () => {
   useEffect(() => {
     const controller = new AbortController()
 
-    fetch('/api/tasks', { signal: controller.signal })
-      .then(readResponse)
-      .then((data) => setTasks(data.tasks))
+    listTasks({ signal: controller.signal })
+      .then(setTasks)
       .catch((requestError) => {
         if (requestError.name !== 'AbortError') {
           setError(requestError.message || 'Tasks could not be loaded.')
@@ -79,13 +60,8 @@ const Tasks = () => {
     }
 
     try {
-      const response = await fetch('/api/tasks', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(taskData),
-      })
-      const data = await readResponse(response)
-      setTasks((currentTasks) => [data.task, ...currentTasks])
+      const task = await createTask(taskData)
+      setTasks((currentTasks) => [task, ...currentTasks])
       setFormData(emptyTask)
     } catch (requestError) {
       setError(requestError.message || 'The task could not be created.')
@@ -97,15 +73,10 @@ const Tasks = () => {
   const updateTask = async (task, changes) => {
     setError('')
     try {
-      const response = await fetch(`/api/tasks/${task._id}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(changes),
-      })
-      const data = await readResponse(response)
+      const updatedTask = await saveTask(task._id, changes)
       setTasks((currentTasks) =>
         currentTasks.map((currentTask) =>
-          currentTask._id === data.task._id ? data.task : currentTask,
+          currentTask._id === updatedTask._id ? updatedTask : currentTask,
         ),
       )
     } catch (requestError) {
@@ -116,10 +87,7 @@ const Tasks = () => {
   const deleteTask = async (task) => {
     setError('')
     try {
-      const response = await fetch(`/api/tasks/${task._id}`, { method: 'DELETE' })
-      if (!response.ok) {
-        await readResponse(response)
-      }
+      await removeTask(task._id)
       setTasks((currentTasks) => currentTasks.filter(({ _id }) => _id !== task._id))
     } catch (requestError) {
       setError(requestError.message || 'The task could not be deleted.')
